@@ -1,7 +1,9 @@
-import { defineConfig } from 'vitepress'
+import { defineConfig, type HeadConfig } from 'vitepress'
 import { embedScript } from './embed'
 
 const console_ = 'https://relay.panghuli.tech'
+const site = `${console_}/docs/`
+const siteName = 'ai-relay'
 
 export default defineConfig({
   lang: 'zh-CN',
@@ -17,7 +19,39 @@ export default defineConfig({
     // iframe 首个请求的 URL 带用户 token，别让它经 Referer 进到任何访问日志
     ['meta', { name: 'referrer', content: 'strict-origin' }],
     ['script', {}, embedScript],
+    ['meta', { property: 'og:site_name', content: siteName }],
+    ['meta', { property: 'og:locale', content: 'zh_CN' }],
+    ['meta', { property: 'og:image', content: `${site}og.png` }],
+    ['meta', { property: 'og:image:width', content: '1200' }],
+    ['meta', { property: 'og:image:height', content: '630' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
   ],
+  sitemap: { hostname: site },
+  // 控制台内嵌时 URL 带 token 等 query，.html 后缀也能访问到同一页：canonical 统一指向不带 query 的 cleanUrl
+  transformHead({ pageData, title, description }) {
+    if (pageData.isNotFound) return [['meta', { name: 'robots', content: 'noindex' }]]
+    const path = pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+    const url = site + path
+    const head: HeadConfig[] = [
+      ['link', { rel: 'canonical', href: url }],
+      ['meta', { property: 'og:type', content: path ? 'article' : 'website' }],
+      ['meta', { property: 'og:url', content: url }],
+      ['meta', { property: 'og:title', content: title }],
+      ['meta', { property: 'og:description', content: description }],
+    ]
+    const jsonLd = path
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: siteName, item: site },
+            { '@type': 'ListItem', position: 2, name: pageData.title },
+          ],
+        }
+      : { '@context': 'https://schema.org', '@type': 'WebSite', name: siteName, url: site, inLanguage: 'zh-CN' }
+    head.push(['script', { type: 'application/ld+json' }, JSON.stringify(jsonLd)])
+    return head
+  },
   themeConfig: {
     nav: [
       { text: '快速开始', link: '/guide/quickstart' },

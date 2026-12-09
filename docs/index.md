@@ -1,5 +1,7 @@
 ---
 layout: home
+title: Claude Code 与 Codex 的稳定接入
+description: ai-relay 使用文档：注册、按官方档位订阅、创建密钥，几分钟内把 Claude Code、Codex CLI 和 CC Switch 接入 ai-relay。
 
 hero:
   name: ai-relay

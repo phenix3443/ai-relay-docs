@@ -1,3 +1,7 @@
+---
+description: 把 Claude Code 接入 ai-relay：在 settings.json 或环境变量里配置地址和密钥，并验证连接。
+---
+
 # Claude Code
 
 前提：已经[创建了 Claude 档位的密钥](../guide/quickstart#_3-创建-api-密钥)，并安装好 [Claude Code](https://docs.claude.com/en/docs/claude-code/setup)。

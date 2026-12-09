@@ -1,3 +1,7 @@
+---
+description: ai-relay 的订阅档位（Claude Pro / Max 5x / Max 20x，Codex Plus / Pro）、每日与每周额度和余额说明。
+---
+
 # 订阅与余额
 
 ## 订阅套餐
