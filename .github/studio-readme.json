@@ -1,0 +1,18 @@
+{
+  "title": "ai-relay-docs",
+  "description": "ai-relay 用户文档",
+  "navigation": {
+    "线上文档": "https://relay.panghuli.tech/docs/",
+    "开发": "#development",
+    "部署": "#deployment",
+    "文档": "#documentation",
+    "支持": "#support"
+  },
+  "badges": [
+    {
+      "label": "Build docs",
+      "url": "https://github.com/phenix3443/ai-relay-docs/actions/workflows/deploy.yml",
+      "image": "https://github.com/phenix3443/ai-relay-docs/actions/workflows/deploy.yml/badge.svg"
+    }
+  ]
+}
