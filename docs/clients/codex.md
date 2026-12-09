@@ -1,3 +1,7 @@
+---
+description: 把 Codex CLI 接入 ai-relay：配置 config.toml 的服务地址和密钥，验证连接，以及其他 OpenAI 兼容客户端的用法。
+---
+
 # Codex CLI
 
 前提：已经[创建了 Codex 档位的密钥](../guide/quickstart#_3-创建-api-密钥)，并安装好 [Codex CLI](https://github.com/openai/codex)。

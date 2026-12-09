@@ -1,3 +1,7 @@
+---
+description: 用 CC Switch 从 ai-relay 控制台一键导入密钥，在多个 Claude Code / Codex 服务商之间切换。
+---
+
 # CC Switch 一键导入
 
 [CC Switch](https://github.com/farion1231/cc-switch) 是一个桌面应用，用来在多个 Claude Code / Codex 服务商之间切换。装好后可以从控制台一键导入，不用手抄配置。
